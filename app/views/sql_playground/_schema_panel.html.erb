@@ -1,0 +1,30 @@
+<%
+  tables = %w[people customers products orders circle_stocks]
+  conn   = ActiveRecord::Base.connection
+%>
+
+<div class="schema-panel">
+  <h3 class="examples-title">Schema de tablas</h3>
+
+  <% tables.each do |table| %>
+    <details class="schema-table">
+      <summary class="schema-table-header">
+        <span class="schema-table-icon">▸</span>
+        <span class="schema-table-name"><%= table %></span>
+        <span class="schema-table-count"><%= conn.columns(table).size %> cols</span>
+      </summary>
+
+      <div class="schema-columns">
+        <% conn.columns(table).each do |col| %>
+          <div class="schema-col">
+            <span class="schema-col-name"><%= col.name %></span>
+            <span class="schema-col-type"><%= col.sql_type.split("(").first %></span>
+            <% unless col.null %>
+              <span class="schema-col-tag schema-col-tag--nn">NN</span>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </details>
+  <% end %>
+</div>

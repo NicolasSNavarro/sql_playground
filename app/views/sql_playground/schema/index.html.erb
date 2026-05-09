@@ -1,0 +1,43 @@
+<div class="section-header">
+  <h1 class="section-title">
+    <span class="section-keyword">Schema</span>
+  </h1>
+  <p class="section-description">Estructura completa de las tablas educativas disponibles en el playground.</p>
+</div>
+
+<div class="schema-grid">
+  <% @tables.each do |table| %>
+    <div class="schema-card">
+      <div class="schema-card-header">
+        <span class="schema-card-icon">⬡</span>
+        <span class="schema-card-name"><%= table[:name] %></span>
+        <span class="schema-card-badge"><%= table[:columns].size %> columnas</span>
+      </div>
+
+      <table class="schema-def-table">
+        <thead>
+          <tr>
+            <th>columna</th>
+            <th>tipo</th>
+            <th>null</th>
+            <th>default</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% table[:columns].each do |col| %>
+            <tr>
+              <td class="schema-col-name"><%= col[:name] %></td>
+              <td class="schema-col-type"><%= col[:type] %></td>
+              <td class="schema-col-null">
+                <span class="schema-null-badge <%= col[:nullable] ? "schema-null-badge--yes" : "schema-null-badge--no" %>">
+                  <%= col[:nullable] ? "YES" : "NO" %>
+                </span>
+              </td>
+              <td class="schema-col-default"><%= col[:default].presence || "—" %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,66 @@
+<%# locals: (section_name:, run_path:, default_sql:, examples:, description:) %>
+
+<div class="section-header">
+  <h1 class="section-title">
+    <span class="section-keyword"><%= section_name %></span>
+  </h1>
+  <p class="section-description"><%= description %></p>
+</div>
+
+<div class="playground-layout">
+  <div class="editor-panel">
+    <div class="examples-sidebar">
+      <h3 class="examples-title">Ejemplos</h3>
+      <% examples.each do |ex| %>
+        <button class="example-btn"
+                data-controller="query"
+                data-action="click->query#loadExample"
+                data-sql="<%= ex[:sql] %>">
+          <span class="example-label"><%= ex[:label] %></span>
+          <code class="example-preview"><%= ex[:sql].truncate(55) %></code>
+        </button>
+      <% end %>
+    </div>
+
+    <div class="query-editor"
+         data-controller="query"
+         data-query-url-value="<%= run_path %>">
+
+      <div class="editor-header">
+        <span class="editor-label">SQL Query</span>
+        <div class="editor-badges">
+          <span class="badge badge--readonly">Solo SELECT</span>
+          <span class="badge badge--tables">people · orders · products · customers · circle_stocks</span>
+        </div>
+      </div>
+
+      <%= form_with url: run_path, method: :post,
+            data: { query_target: "form", turbo_stream: true } do |f| %>
+        <div class="editor-container">
+          <%= f.text_area :sql,
+                value: default_sql,
+                rows: 8,
+                class: "sql-editor",
+                spellcheck: false,
+                autocomplete: "off",
+                data: { query_target: "input",
+                        action: "keydown->query#submitOnCtrlEnter" },
+                placeholder: "SELECT * FROM people" %>
+          <div class="editor-hint">
+            <kbd>Ctrl</kbd>+<kbd>Enter</kbd> para ejecutar
+          </div>
+        </div>
+        <%= f.submit "▶ Ejecutar", class: "run-btn", data: { query_target: "submitBtn" } %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="results-panel">
+    <%= turbo_frame_tag "query-results" do %>
+      <div class="results-placeholder">
+        <span class="placeholder-icon">⬡</span>
+        <p>Ejecuta una query para ver los resultados</p>
+      </div>
+    <% end %>
+  </div>
+</div>

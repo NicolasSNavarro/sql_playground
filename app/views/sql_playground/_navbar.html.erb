@@ -1,0 +1,36 @@
+<nav class="navbar" role="navigation" aria-label="SQL sections">
+  <div class="navbar-brand">
+    <span class="navbar-logo">⬡</span>
+    <span class="navbar-title">SQL<span class="accent">Playground</span></span>
+  </div>
+
+  <div class="navbar-menu">
+    <% nav_items = [
+      { path: sql_playground_select_index_path,       label: "SELECT",       icon: "◈" },
+      { path: sql_playground_where_index_path,        label: "WHERE",        icon: "◉" },
+      { path: sql_playground_order_index_path,        label: "ORDER BY",     icon: "◎" },
+      { path: sql_playground_aggregations_path,       label: "Aggregations", icon: "◆" },
+      { path: sql_playground_group_by_index_path,     label: "GROUP BY",     icon: "◇" },
+      { path: sql_playground_having_index_path,       label: "HAVING",       icon: "◐" },
+      { path: sql_playground_joins_path,              label: "JOINs",        icon: "⬡" },
+      { path: sql_playground_subqueries_path,         label: "Subqueries",   icon: "◑" },
+      { path: sql_playground_window_functions_path,   label: "Window Fn",    icon: "⬢" },
+    ] %>
+
+    <% nav_items.each do |item| %>
+      <%= link_to item[:path],
+            class: "nav-item #{current_page?(item[:path]) ? "active" : ""}" do %>
+        <span class="nav-icon"><%= item[:icon] %></span>
+        <span class="nav-label"><%= item[:label] %></span>
+      <% end %>
+    <% end %>
+
+    <div class="nav-divider"></div>
+
+    <%= link_to sql_playground_schema_index_path,
+          class: "nav-item nav-item--schema #{current_page?(sql_playground_schema_index_path) ? "active" : ""}" do %>
+      <span class="nav-icon">⊞</span>
+      <span class="nav-label">Schema</span>
+    <% end %>
+  </div>
+</nav>
